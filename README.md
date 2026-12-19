@@ -9,7 +9,7 @@ Use it when money comes in once and has to go to several parties (the seller, th
 ## Install
 
 ```bash
-dotnet add package abderrelmsd.Settle
+dotnet add package Abderrelmsd.Settle
 ```
 
 ## Quick start
@@ -65,7 +65,7 @@ Destination details (IBAN, wallet, token) are stored only in Keep, under `settle
 services.AddSingleton<ISettlementProvider, MyProviderAdapter>();
 ```
 
-**Prove it with the contract tests.** The `abderrelmsd.Settle.Testing` package has the checks Settle relies on: repeating an account, transaction or payout with the same reference must not repeat its effect, a payment adds to the provider's balance, a refund and a payout subtract from it, and each currency has its own balance. Run it against the provider's sandbox from one test in your own test project (it does not depend on any test framework):
+**Prove it with the contract tests.** The `Abderrelmsd.Settle.Testing` package has the checks Settle relies on: repeating an account, transaction or payout with the same reference must not repeat its effect, a payment adds to the provider's balance, a refund and a payout subtract from it, and each currency has its own balance. Run it against the provider's sandbox from one test in your own test project (it does not depend on any test framework):
 
 ```csharp
 [Fact]

@@ -2,7 +2,7 @@
   <PropertyGroup>
     <RepositoryUrl>https://github.com/Abderrelmsd/Settle</RepositoryUrl>
     <PackageProjectUrl>https://github.com/Abderrelmsd/Settle</PackageProjectUrl>
-    <PackageId>abderrelmsd.Settle</PackageId>
+    <PackageId>Abderrelmsd.Settle</PackageId>
     <Description>Split settlement, payouts and a provider-agnostic double-entry ledger (Coin amounts, Keep-held payout secrets). Interface-only provider with in-memory double.</Description>
     <PackageTags>dotnet;csharp;payments;ledger;double-entry;payouts;fintech</PackageTags>
     <RootNamespace>Settle</RootNamespace>
@@ -13,9 +13,9 @@
     <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.12" />
     <PackageReference Include="Microsoft.Extensions.Options" Version="10.0.12" />
     <PackageReference Include="Microsoft.Extensions.Options.DataAnnotations" Version="10.0.12" />
-    <PackageReference Include="abderrelmsd.Coin" Version="0.1.0" />
-    <PackageReference Include="abderrelmsd.Keep" Version="0.1.0" />
-    <PackageReference Include="abderrelmsd.Bedrock" Version="0.4.1" />
+    <PackageReference Include="Abderrelmsd.Coin" Version="0.1.0" />
+    <PackageReference Include="Abderrelmsd.Keep" Version="0.1.0" />
+    <PackageReference Include="Abderrelmsd.Bedrock" Version="0.4.1" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Settle.Tests" />
