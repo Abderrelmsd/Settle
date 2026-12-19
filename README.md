@@ -9,7 +9,7 @@ Use it when money comes in once and has to go to several parties (the seller, th
 ## Install
 
 ```bash
-dotnet add package Settle
+dotnet add package abderrelmsd.Settle
 ```
 
 ## Quick start
@@ -59,6 +59,30 @@ Destination details (IBAN, wallet, token) are stored only in Keep, under `settle
 
 `ISettlementProvider` has four operations, all idempotent on a reference: `CreateAccount`, `RecordTransaction`, `InitiatePayout` and `GetLedgerBalance`. The provider is a synchronised counterparty, and `ReconcilePartyAsync` compares its balance with the ledger. `InMemorySettlementProvider` supports failure injection and balances for tests.
 
+**Bring your own provider.** Settle ships no adapter for a real payment provider. You write the adapter for the provider you use, implement `ISettlementProvider`, and register it instead of `AddSettleInMemoryProvider`:
+
+```csharp
+services.AddSingleton<ISettlementProvider, MyProviderAdapter>();
+```
+
+**Prove it with the contract tests.** The `abderrelmsd.Settle.Testing` package has the checks Settle relies on: repeating an account, transaction or payout with the same reference must not repeat its effect, a payment adds to the provider's balance, a refund and a payout subtract from it, and each currency has its own balance. Run it against the provider's sandbox from one test in your own test project (it does not depend on any test framework):
+
+```csharp
+[Fact]
+public Task My_adapter_satisfies_the_Settle_contract() =>
+    SettlementProviderContract.VerifyAsync(() => new MyProviderAdapter(sandboxClient), currency: "EUR", otherCurrency: "USD");
+```
+
+If anything fails, it throws a `ContractViolationException` listing every failed check. If your provider reports balances differently, convert them in the adapter, because reconciliation compares them with the ledger as they are.
+
+**In-memory provider outside Development.** `AddSettleInMemoryProvider()` moves no real money. When the app runs in a host (ASP.NET Core or the generic host) whose environment is not `Development`, the first use of the in-memory provider throws `InvalidOperationException`. This happens when the provider is first resolved, not at startup. To accept it on purpose (for example in a demo), set the option:
+
+```csharp
+services.AddSettle(o => o.AllowInMemoryProvider = true);
+```
+
+With no host (a plain `ServiceCollection`, as in unit tests), nothing is refused.
+
 ## Configuration
 
 Section `Settle`.
@@ -67,6 +91,7 @@ Section `Settle`.
 |---|---|---|
 | `KeepPrincipal` | `settle` | Principal used to read payout secrets from Keep |
 | `MaxPostAttempts` | `5` | Retries when concurrent postings conflict |
+| `AllowInMemoryProvider` | `false` | Allow the in-memory provider outside the Development environment (see [Provider contract](#provider-contract)) |
 
 ## Not included yet
 

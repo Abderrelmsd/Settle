@@ -7,7 +7,6 @@ on:
 
 permissions:
   contents: read
-  packages: read
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -20,10 +19,6 @@ jobs:
     env:
       DOTNET_NOLOGO: true
       DOTNET_CLI_TELEMETRY_OPTOUT: true
-      # nuget.config reads these two to sign in to GitHub Packages, where the other packages in this set live.
-      # If the default token cannot read them, add a PACKAGES_TOKEN secret (a personal access token with read:packages).
-      GITHUB_USER: ${{ github.repository_owner }}
-      GITHUB_TOKEN: ${{ secrets.PACKAGES_TOKEN || secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
 
@@ -34,10 +29,14 @@ jobs:
       - name: Restore
         run: |
           dotnet restore src/Settle.csproj
+          dotnet restore testing/Settle.Testing.csproj
           dotnet restore test/Settle.Tests.csproj
 
       - name: Build
         run: dotnet build src/Settle.csproj -c Release --no-restore
+
+      - name: Build contract tests
+        run: dotnet build testing/Settle.Testing.csproj -c Release --no-restore
 
       - name: Build tests
         run: dotnet build test/Settle.Tests.csproj -c Release --no-restore
@@ -46,4 +45,6 @@ jobs:
         run: dotnet run --project test/Settle.Tests.csproj -c Release --no-build
 
       - name: Pack
-        run: dotnet pack src/Settle.csproj -c Release --no-build -o artifacts
+        run: |
+          dotnet pack src/Settle.csproj -c Release --no-build -o artifacts
+          dotnet pack testing/Settle.Testing.csproj -c Release --no-build -o artifacts

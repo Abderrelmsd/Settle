@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RepositoryUrl>https://github.com/Abderrelmsd/Settle</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/Abderrelmsd/Settle</PackageProjectUrl>
+    <PackageId>abderrelmsd.Settle.Testing</PackageId>
+    <Description>Contract tests for Settle payment-provider adapters: prove your ISettlementProvider behaves the way Settle relies on.</Description>
+    <PackageTags>dotnet;csharp;payments;ledger;testing;contract-tests</PackageTags>
+    <RootNamespace>Settle.Testing</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\src\Settle.csproj" />
+  </ItemGroup>
+</Project>

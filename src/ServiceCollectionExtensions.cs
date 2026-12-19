@@ -1,5 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.Options;
 using Microsoft.EntityFrameworkCore;
 using Bedrock;
 using Settle.Data;
@@ -28,10 +29,14 @@ public static class ServiceCollectionExtensions
         return services;
     }
 
-    /// <summary>The in-memory provider double for development and tests.</summary>
+    /// <summary>The in-memory provider double for development and tests. Refused outside the Development environment unless <see cref="SettleOptions.AllowInMemoryProvider"/> is set.</summary>
     public static IServiceCollection AddSettleInMemoryProvider(this IServiceCollection services)
     {
-        services.TryAddSingleton<InMemorySettlementProvider>();
+        services.TryAddSingleton(sp =>
+        {
+            InMemoryGuard.Check(sp, sp.GetService<IOptions<SettleOptions>>()?.Value.AllowInMemoryProvider ?? false);
+            return new InMemorySettlementProvider();
+        });
         services.TryAddSingleton<ISettlementProvider>(sp => sp.GetRequiredService<InMemorySettlementProvider>());
         return services;
     }
