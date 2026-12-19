@@ -4,6 +4,7 @@
     <PackageProjectUrl>https://github.com/Abderrelmsd/Settle</PackageProjectUrl>
     <PackageId>Settle</PackageId>
     <Description>Split settlement, payouts and a provider-agnostic double-entry ledger (Coin amounts, Keep-held payout secrets). Interface-only provider with in-memory double.</Description>
+    <PackageTags>dotnet;csharp;payments;ledger;double-entry;payouts;fintech</PackageTags>
     <RootNamespace>Settle</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
