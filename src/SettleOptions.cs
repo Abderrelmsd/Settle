@@ -8,7 +8,7 @@ public sealed class SettleOptions
     public string KeepPrincipal { get; set; } = "settle";
 
     /// <summary>
-    /// Allow the in-memory provider outside the Development environment. By default Settle refuses it there, because it moves no
+    /// Allow the in-memory provider and card doubles outside the Development environment. By default Settle refuses it there, because it moves no
     /// real money. Register your own <see cref="ISettlementProvider"/> adapter instead.
     /// </summary>
     public bool AllowInMemoryProvider { get; set; }

@@ -3,6 +3,8 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Options;
 using Microsoft.EntityFrameworkCore;
 using Bedrock;
+using Settle.Cards;
+using Settle.Cards.Stripe;
 using Settle.Data;
 
 namespace Settle;
@@ -38,6 +40,27 @@ public static class ServiceCollectionExtensions
             return new InMemorySettlementProvider();
         });
         services.TryAddSingleton<ISettlementProvider>(sp => sp.GetRequiredService<InMemorySettlementProvider>());
+        return services;
+    }
+
+    /// <summary>Card payments on the in-memory double (development and tests): <see cref="InMemoryCardPayments"/> as <see cref="ICardPayments"/>. Refused outside the Development environment unless <see cref="SettleOptions.AllowInMemoryProvider"/> is set.</summary>
+    public static IServiceCollection AddSettleInMemoryCards(this IServiceCollection services)
+    {
+        services.TryAddSingleton(sp =>
+        {
+            InMemoryGuard.Check(sp, sp.GetService<IOptions<SettleOptions>>()?.Value.AllowInMemoryProvider ?? false);
+            return new InMemoryCardPayments();
+        });
+        services.TryAddSingleton<ICardPayments>(sp => sp.GetRequiredService<InMemoryCardPayments>());
+        return services;
+    }
+
+    /// <summary>Card payments on Stripe (<see cref="StripeCardPayments"/>): the platform's secret key and webhook secrets in <see cref="StripeOptions"/>.</summary>
+    public static IServiceCollection AddSettleStripeCards(this IServiceCollection services, Action<StripeOptions> configure)
+    {
+        services.AddOptions<StripeOptions>().Configure(configure);
+        services.TryAddSingleton(TimeProvider.System);
+        services.AddHttpClient<ICardPayments, StripeCardPayments>(client => client.Timeout = TimeSpan.FromSeconds(30));
         return services;
     }
 

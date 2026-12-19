@@ -43,6 +43,30 @@ public class ProviderGuardTests
         Assert.IsType<InMemorySettlementProvider>(Build(null).GetRequiredService<ISettlementProvider>());
 
     [Fact]
+    public void In_memory_cards_are_refused_in_production()
+    {
+        var s = new ServiceCollection();
+        s.AddLogging();
+        s.AddSettle();
+        s.AddSettleInMemoryCards();
+        s.AddSingleton<IHostEnvironment>(new FakeEnvironment("Production"));
+        using var sp = s.BuildServiceProvider();
+        Assert.Throws<InvalidOperationException>(() => sp.GetRequiredService<ICardPayments>());
+    }
+
+    [Fact]
+    public void In_memory_cards_are_allowed_in_development()
+    {
+        var s = new ServiceCollection();
+        s.AddLogging();
+        s.AddSettle();
+        s.AddSettleInMemoryCards();
+        s.AddSingleton<IHostEnvironment>(new FakeEnvironment("Development"));
+        using var sp = s.BuildServiceProvider();
+        Assert.IsType<InMemoryCardPayments>(sp.GetRequiredService<ICardPayments>());
+    }
+
+    [Fact]
     public void The_double_and_the_interface_are_the_same_instance()
     {
         using var sp = Build("Development");
