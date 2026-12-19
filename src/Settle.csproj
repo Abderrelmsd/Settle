@@ -13,7 +13,7 @@
     <PackageReference Include="Microsoft.Extensions.Options.DataAnnotations" Version="10.0.12" />
     <PackageReference Include="Coin" Version="0.1.0" />
     <PackageReference Include="Keep" Version="0.1.0" />
-    <PackageReference Include="Bedrock" Version="0.1.0" />
+    <PackageReference Include="Bedrock" Version="0.4.1" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Settle.Tests" />
