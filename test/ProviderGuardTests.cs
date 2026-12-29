@@ -2,6 +2,8 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
+using Coin;
+using Settle.Cards;
 using Settle.Testing;
 
 namespace Settle.Tests;
@@ -93,8 +95,8 @@ public class SettlementProviderContractTests
         private readonly InMemorySettlementProvider _inner = new();
         public string Name => _inner.Name;
         public Task<ProviderAccount> CreateAccountAsync(CreateAccountRequest r, CancellationToken ct = default) => _inner.CreateAccountAsync(r, ct);
-        public Task<ProviderTransaction> RecordTransactionAsync(RecordTransactionRequest r, CancellationToken ct = default) =>
-            _inner.RecordTransactionAsync(r with { Reference = r.Reference + Guid.NewGuid().ToString("N") }, ct);
+        public async Task<ProviderTransaction> RecordTransactionAsync(RecordTransactionRequest r, CancellationToken ct = default) =>
+            await _inner.RecordTransactionAsync(r with { Reference = r.Reference + Guid.NewGuid().ToString("N") }, ct) with { Reference = r.Reference };
         public Task<ProviderPayout> InitiatePayoutAsync(InitiatePayoutRequest r, CancellationToken ct = default) => _inner.InitiatePayoutAsync(r, ct);
         public Task<Money> GetLedgerBalanceAsync(string accountRef, string currency, CancellationToken ct = default) => _inner.GetLedgerBalanceAsync(accountRef, currency, ct);
     }

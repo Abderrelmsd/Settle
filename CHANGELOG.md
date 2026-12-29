@@ -6,6 +6,7 @@ All notable changes to Settle are recorded here. The format follows [Keep a Chan
 
 ### Changed
 
+- Requires .NET 11 (was .NET 10), with the newest stable libraries; the package version is 0.3.0.
 - Now includes the work from the feature branches (`feature/card-payments`); the package version is 0.2.0. Earlier history lives on those branches.
 - NuGet package ID is now `Abderrelmsd.Settle` (the `Abderrelmsd.` prefix avoids clashes on nuget.org). Namespaces and assembly names are unchanged. Packages come from nuget.org, so the GitHub Packages feed and its sign-in are gone from `nuget.config` and CI.
 - Now depends on `Microsoft.Extensions.Hosting.Abstractions` 10.0.12 (to read the host environment).
@@ -23,6 +24,10 @@ All notable changes to Settle are recorded here. The format follows [Keep a Chan
 ### Removed
 
 - Names of unreleased packages from the feed mapping in `nuget.config`.
+
+### Security
+
+- `Microsoft.Bcl.Cryptography` 11.0.1, because the version other libraries bring has a known vulnerability (GHSA-jhxf-6qff-p2jg).
 
 ## [0.1.0]
 
